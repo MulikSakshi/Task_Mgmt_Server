@@ -7,7 +7,11 @@ const {
     update,
     getAllUsers,
     getTotalNumberOfUsers,
-    changePassword
+    changePassword,
+    getUserTotalTasks,
+    getUserPendingTasks,
+    getUserCompletedTasks,
+    getUserInProgressTasks
 } = require('../controllers/UserController')
 const uploadImage = require('../middleware/multer') 
 
@@ -20,6 +24,37 @@ router.put("/update/:id", uploadImage.single("imgPath"),update);
 router.get('/getAllUsers',getAllUsers)
 router.get('/totalNumberOfUSers',getTotalNumberOfUsers)
 router.patch('/changePassword',auth,changePassword)
+
+
+//user dashboard route
+
+router.get(
+    "/userTotalTasks",
+    auth,
+    getUserTotalTasks
+    );
+    
+    
+    router.get(
+    "/userPendingTasks",
+    auth,
+    getUserPendingTasks
+    );
+    
+    
+    router.get(
+    "/userCompletedTasks",
+    auth,
+    getUserCompletedTasks
+    );
+    
+    
+    router.get(
+    "/userInProgressTasks",
+    auth,
+    getUserInProgressTasks
+    );
+
 
 
 module.exports = router;

@@ -9,12 +9,16 @@ const assignTaskRouter = require('./routes/assignTaskRouter')
 
 const app = express()
 
-const port = process.env.PORT || 3000
+const port = process.env.PORT || 5004
 
 app.use(express.json())
 app.use(cors({
-    origin: 'http://localhost:5173'
-}))
+    origin: [
+        "http://localhost:5173"
+       
+    ],
+    credentials: true
+}));
 
 
 app.get('/',(req,res)=>{
@@ -25,7 +29,9 @@ app.use('/task', taskRouter)
 app.use('/user',userRouter)
 app.use('/assign-task', assignTaskRouter)
 
-app.use('/uploads',express.static('uploads'))
+// app.use('/uploads',express.static('uploads'))
+
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 
 app.listen(port , ()=>{

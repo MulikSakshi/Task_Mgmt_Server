@@ -6,11 +6,11 @@ const {
     updateStatus,
     updateTask,
     deleteTask,
+    getTotalTasks,
     getPendingTasks,
     getInprogressTasks,
     getCompletedTasks,
     getTasksBySelectedMonths,
-    getTotalTasks,
     searchTasks,
     getLatestFiveTasks
 } = require('../controllers/TaskController')
@@ -19,9 +19,8 @@ const {auth,admin} = require('../middleware/auth')
 const router = express.Router()
 
 router.post('/create',auth,admin,createTask)
-router.get('/getAll',auth,getAllTask)
+router.get('/getAllTask',auth,getAllTask)
 router.get('/getTask/:ID',auth,getTaskByID)
-router.patch('/updateStatus/:ID',auth,updateStatus)
 router.put('/updateTask/:ID',auth,admin,updateTask)
 router.delete('/delete/:ID',auth,admin,deleteTask)
 router.get('/pending',auth, getPendingTasks);

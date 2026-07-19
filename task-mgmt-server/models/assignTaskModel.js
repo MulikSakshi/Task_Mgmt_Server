@@ -1,9 +1,7 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../config/db");
-
-const Task = require("./TaskModels");
-const User = require("./userModel");
-
+const Task = require("../models/TaskModels");
+const User = require("../models/UserModel");
 
 const AssignTask = sequelize.define(
     "AssignTask",
@@ -47,4 +45,4 @@ const AssignTask = sequelize.define(
 
 
 
-module.exports =AssignTask
+module.exports = AssignTask
